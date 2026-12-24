@@ -7,31 +7,33 @@
 <!-- code-structure:begin -->
 ## 코드 구조
 
+[**데이터 흐름 · 변경 영향 · 테스트 · 유지보수 보기 →**](./docs/code-atlas.md)
+
 ![sketch-board · 코드 구조](./docs/code-structure.svg)
 
-[원본 SVG](./docs/code-structure.svg) · [분석 기준 `7ecbd31cc7`](https://github.com/33modeling/sketch-board/tree/7ecbd31cc780c0064dd08f8aa72a53969b5300e7)
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `c502d90a9d`](https://github.com/33modeling/sketch-board/tree/c502d90a9d8745522ac8b17ea3620d1eb03c81c0)
 
 <details>
 <summary>그림에 표시한 경로와 근거</summary>
 
-- [`src/app.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js)
-  - [L2](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L2) 가져옴 → [`src/render.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/render.js)
-  - [L3](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L3) 가져옴 → [`src/geometry.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/geometry.js)
-  - [L7](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L7) 가져옴 → [`src/scene.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/scene.js)
-- [`index.html`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/index.html)
-  - [L10](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/index.html#L10) 스타일 적용 → [`src/styles.css`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/styles.css)
-  - [L168](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/index.html#L168) 불러옴 → [`src/app.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js)
-- [`src/render.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/render.js)
-  - [L2](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/render.js#L2) 가져옴 → [`src/shapes.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/shapes.js)
-- [`src/app.js:89`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L89) · [`render`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L89)
-  - [L104](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L104) 호출식 → [`selectedEls`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L86)
-  - [L107](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L107) 호출식 → [`strokeBox`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L126)
-  - [L112](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L112) 호출식 → [`pad`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L125)
+- [`src/app.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js)
+  - [L2](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L2) 가져옴 → [`src/render.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/render.js)
+  - [L3](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L3) 가져옴 → [`src/geometry.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/geometry.js)
+  - [L7](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L7) 가져옴 → [`src/scene.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/scene.js)
+- [`index.html`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/index.html)
+  - [L10](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/index.html#L10) 스타일 적용 → [`src/styles.css`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/styles.css)
+  - [L168](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/index.html#L168) 불러옴 → [`src/app.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js)
+- [`src/render.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/render.js)
+  - [L2](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/render.js#L2) 가져옴 → [`src/shapes.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/shapes.js)
+- [`src/app.js:89`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L89) · [`render`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L89)
+  - [L104](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L104) 호출식 → [`selectedEls`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L86)
+  - [L107](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L107) 호출식 → [`strokeBox`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L126)
+  - [L112](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L112) 호출식 → [`pad`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/app.js#L125)
 
 같이 읽을 테스트
 
-- [`tests/rough.test.mjs:4`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/tests/rough.test.mjs#L4) → [`src/shapes.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/shapes.js)
-- [`tests/rough.test.mjs:5`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/tests/rough.test.mjs#L5) → [`src/scene.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/scene.js)
+- [`tests/rough.test.mjs:4`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/tests/rough.test.mjs#L4) → [`src/shapes.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/shapes.js)
+- [`tests/rough.test.mjs:5`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/tests/rough.test.mjs#L5) → [`src/scene.js`](https://github.com/33modeling/sketch-board/blob/c502d90a9d8745522ac8b17ea3620d1eb03c81c0/src/scene.js)
 
 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) · [AGENTS.md](./AGENTS.md)
 

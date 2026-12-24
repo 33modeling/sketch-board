@@ -4,6 +4,42 @@
 
 손으로 그린 느낌의 사각형·마름모·원·화살표·선·펜·글자를 그리는 한국어 화이트보드 웹앱입니다. 설치할 것 없이 브라우저에서 돌아가고, 휴대폰 터치도 됩니다.
 
+<!-- code-structure:begin -->
+## 코드 구조
+
+![sketch-board · 코드 구조](./docs/code-structure.svg)
+
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `7ecbd31cc7`](https://github.com/33modeling/sketch-board/tree/7ecbd31cc780c0064dd08f8aa72a53969b5300e7)
+
+<details>
+<summary>그림에 표시한 경로와 근거</summary>
+
+- [`src/app.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js)
+  - [L2](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L2) 가져옴 → [`src/render.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/render.js)
+  - [L3](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L3) 가져옴 → [`src/geometry.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/geometry.js)
+  - [L7](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L7) 가져옴 → [`src/scene.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/scene.js)
+- [`index.html`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/index.html)
+  - [L10](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/index.html#L10) 스타일 적용 → [`src/styles.css`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/styles.css)
+  - [L168](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/index.html#L168) 불러옴 → [`src/app.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js)
+- [`src/render.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/render.js)
+  - [L2](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/render.js#L2) 가져옴 → [`src/shapes.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/shapes.js)
+- [`src/app.js:89`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L89) · [`render`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L89)
+  - [L104](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L104) 호출식 → [`selectedEls`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L86)
+  - [L107](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L107) 호출식 → [`strokeBox`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L126)
+  - [L112](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L112) 호출식 → [`pad`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/app.js#L125)
+
+같이 읽을 테스트
+
+- [`tests/rough.test.mjs:4`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/tests/rough.test.mjs#L4) → [`src/shapes.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/shapes.js)
+- [`tests/rough.test.mjs:5`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/tests/rough.test.mjs#L5) → [`src/scene.js`](https://github.com/33modeling/sketch-board/blob/7ecbd31cc780c0064dd08f8aa72a53969b5300e7/src/scene.js)
+
+[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) · [AGENTS.md](./AGENTS.md)
+
+표시한 버전에서 확인한 경로만 발췌했습니다. 실행 순서와 조건별 분기는 해당 줄에서 확인하세요.
+
+</details>
+<!-- code-structure:end -->
+
 ## 기능
 
 - 흔들리는 손그림 선(직접 구현, 외부 라이브러리 없음), 빗금·격자·꽉 채우기, 실선·끊은 선·점선, 손 떨림 3단계

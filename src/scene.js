@@ -78,12 +78,12 @@ export function restoreElements(list) {
   return out;
 }
 
-export function serializeScene(elements, appState = {}) {
+export function serializeScene(elements, appState = {}, indent = 2) {
   return JSON.stringify({
     type: FILE_TYPE, version: VERSION, source: 'sketch-board',
     elements,
     appState: { viewBackgroundColor: appState.viewBackgroundColor || '#ffffff' },
-  }, null, 2);
+  }, null, indent);
 }
 
 export function parseScene(text) {

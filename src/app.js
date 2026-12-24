@@ -30,9 +30,43 @@ let dpr = 1, W = 0, H = 0;
 
 // ---------- 저장 ----------
 let saveTimer = 0;
+let lastStored = null; // 이 탭이 마지막으로 읽거나 쓴 저장본. 저장소와 다르면 다른 탭이 그 사이에 저장한 것
+let dirty = false;
 function persist() {
+  dirty = true;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => store.set(SCENE_KEY, serializeScene(S.elements, { viewBackgroundColor: S.bg })), 300);
+  saveTimer = setTimeout(saveScene, 300);
+}
+function saveScene(force = false) {
+  clearTimeout(saveTimer);
+  if (force !== true && store.get(SCENE_KEY) !== lastStored) return showSaveBar('conflict');
+  const text = serializeScene(S.elements, { viewBackgroundColor: S.bg }, 0);
+  if (!store.set(SCENE_KEY, text)) return showSaveBar('failed');
+  lastStored = text; dirty = false; showSaveBar(null);
+}
+function adoptStored() {
+  const saved = store.get(SCENE_KEY);
+  let r = { elements: [], appState: { viewBackgroundColor: '#ffffff' } };
+  if (saved) { try { r = parseScene(saved); } catch { return showSaveBar('conflict'); } }
+  clearTimeout(saveTimer);
+  S.elements = r.elements; S.bg = r.appState.viewBackgroundColor; S.selected = []; S.editingGroupId = null;
+  history.reset(S.elements); lastStored = saved; dirty = false;
+  showSaveBar(null); syncUi(); syncBg(); redraw();
+}
+// 저장이 안 된 동안 계속 보이는 안내
+const SAVE_BAR = {
+  failed: ['저장하지 못했어요. 이 기기의 저장 공간이 찼을 수 있어요. 파일로 받아 두세요.', [['파일로 저장', () => saveJson()], ['다시 저장', () => saveScene()]]],
+  conflict: ['다른 탭에서 이 그림이 바뀌어서 여기서 그린 것은 아직 저장하지 않았어요.', [['다른 탭 그림 열기', () => adoptStored()], ['이 그림으로 저장', () => saveScene(true)], ['파일로 저장', () => saveJson()]]],
+};
+let saveBar = null;
+function showSaveBar(kind) {
+  if (!kind) { if (saveBar) saveBar.hidden = true; return; }
+  if (!saveBar) { saveBar = document.createElement('div'); saveBar.className = 'save-bar'; saveBar.setAttribute('role', 'alert'); document.body.append(saveBar); }
+  if (!saveBar.hidden && saveBar.dataset.kind === kind) return;
+  const [msg, buttons] = SAVE_BAR[kind];
+  const p = document.createElement('p'); p.textContent = msg;
+  saveBar.replaceChildren(p, ...buttons.map(([label, run]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', run); return b; }));
+  saveBar.dataset.kind = kind; saveBar.hidden = false;
 }
 function commit() {
   if (history.record(S.elements)) persist();
@@ -577,7 +611,7 @@ function toast(msg) {
 
 // ---------- 시작 ----------
 function boot() {
-  const saved = store.get(SCENE_KEY);
+  const saved = store.get(SCENE_KEY); lastStored = saved;
   if (saved) { try { const r = parseScene(saved); S.elements = r.elements; S.bg = r.appState.viewBackgroundColor; } catch { /* 망가진 저장본은 무시 */ } }
   history.reset(S.elements);
   loadLibrary(); renderLibrary();
@@ -585,6 +619,10 @@ function boot() {
   resize(); setTool('select'); syncBg();
   if (S.elements.length) act.fit();
   window.addEventListener('resize', resize);
+  window.addEventListener('storage', (e) => {
+    if ((e.key !== SCENE_KEY && e.key !== null) || store.get(SCENE_KEY) === lastStored) return;
+    if (dirty || S.action) { dirty = true; showSaveBar('conflict'); } else adoptStored();
+  });
   // 시험용 손잡이(화면 조작 시험에서 상태 확인)
   window.__sketch = { get state() { return S; }, history };
 }

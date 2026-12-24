@@ -78,3 +78,8 @@ dialog::backdrop { background: rgba(20,20,30,.25); }
   #tool-lock { border-left: 0 !important; border-radius: 9px; }
   #props, #library { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 106px); }
 }
+
+.save-bar { position: fixed; left: 50%; top: 68px; transform: translateX(-50%); z-index: 30; width: max-content; max-width: calc(100vw - 24px); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff4e5; color: #5c3200; border: 1px solid #e0a050; border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.save-bar[hidden] { display: none; }
+.save-bar p { margin: 0; flex: 1 1 220px; }
+.save-bar button { min-height: 44px; padding: 0 14px; border: 1px solid #c98a3a; border-radius: 8px; background: #fff; color: #5c3200; font: inherit; cursor: pointer; }

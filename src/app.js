@@ -7,7 +7,7 @@ import { toScene, toScreen, zoomAt, pinch, fitBounds, clampZoom, ZOOM_STEP } fro
 import { newElement, serializeScene, parseScene, DEFAULT_STYLE } from './scene.js';
 import { makeItem, mergeItems, instantiate, serializeLibrary, parseLibrary } from './library.js';
 import { exportSvg, sceneFromSvg } from './export-svg.js';
-import { bringToFront, sendToBack, removeIds, duplicate, moveBy, applyStyle } from './ops.js';
+import { quarterTurn, bringToFront, sendToBack, removeIds, duplicate, moveBy, applyStyle } from './ops.js';
 import { FONT_STACK, LINE_HEIGHT } from './shapes.js';
 
 const $ = (s) => document.querySelector(s);
@@ -401,6 +401,11 @@ document.querySelectorAll('[data-prop]').forEach((b) => b.addEventListener('clic
   syncUi(); redraw();
 }));
 
+function rotateSelection(direction) {
+  if (S.action || !S.selected.length) return;
+  S.elements = quarterTurn(S.elements, S.selected, direction);
+  commit(); redraw();
+}
 const act = {
   undo() { const els = history.undo(); if (els) { setElements(els); persist(); } syncUi(); redraw(); },
   redo() { const els = history.redo(); if (els) { setElements(els); persist(); } syncUi(); redraw(); },
@@ -409,6 +414,8 @@ const act = {
   group() { const r = groupElements(S.elements, S.selected, S.editingGroupId); if (r.groupId) { S.elements = r.elements; commit(); toast('묶었어요'); } redraw(); },
   ungroup() { const r = ungroupElements(S.elements, S.selected, S.editingGroupId); if (r.removed.length) { S.elements = r.elements; commit(); toast('묶음을 풀었어요'); } redraw(); },
   front() { S.elements = bringToFront(S.elements, S.selected); commit(); redraw(); },
+  leftTurn() { rotateSelection(-1); },
+  rightTurn() { rotateSelection(1); },
   back() { S.elements = sendToBack(S.elements, S.selected); commit(); redraw(); },
   selectAll() { setTool('select'); S.selected = S.elements.map((e) => e.id); S.editingGroupId = null; syncUi(); redraw(); },
   zoomIn() { S.vp = zoomAt(S.vp, S.vp.zoom + ZOOM_STEP, W / 2, H / 2); syncZoom(); redraw(); },
